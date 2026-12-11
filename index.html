@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AA GAYA CHUTIYA | Timepass Karne</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--y:#f7ff3c;--p:#ff2e93;--c:#27f3ff;--bg:#0b0b0f;--card:#15151d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:#fff;font-family:'Space Mono',monospace;min-height:100vh;overflow-x:hidden;
+ background-image:radial-gradient(circle at 15% 10%,#ff2e9333,transparent 40%),radial-gradient(circle at 90% 60%,#27f3ff22,transparent 40%),
+ linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:auto,auto,38px 38px,38px 38px}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:999;background:repeating-linear-gradient(transparent 0 2px,#00000022 2px 3px)}
+button{font-family:inherit;cursor:pointer}
+
+/* loader */
+#loader{position:fixed;inset:0;z-index:1000;background:#000;display:grid;place-items:center;padding:20px}
+#loader .term{max-width:560px;width:100%;color:#39ff6a;font-size:clamp(13px,2.6vw,16px);line-height:1.9}
+#loader .bar{height:14px;border:2px solid #39ff6a;margin:18px 0}
+#loader .bar i{display:block;height:100%;width:0;background:#39ff6a;transition:width .5s}
+#enter{display:none;background:var(--y);color:#000;border:0;padding:16px 26px;font:400 1.1rem 'Bowlby One',Impact,sans-serif;transform:rotate(-2deg);box-shadow:6px 6px 0 var(--p)}
+#enter:hover{transform:rotate(2deg) scale(1.05)}
+
+/* top ticker */
+.ticker{background:var(--y);color:#000;overflow:hidden;white-space:nowrap;font-weight:700;font-size:.8rem;padding:6px 0;border-bottom:3px solid #000}
+.ticker span{display:inline-block;padding-left:100%;animation:tick 40s linear infinite}
+@keyframes tick{to{transform:translateX(-100%)}}
+
+/* hero */
+header{text-align:center;padding:44px 16px 10px;position:relative;z-index:5}
+.sticker{display:inline-block;background:var(--p);color:#fff;font-weight:700;padding:4px 12px;transform:rotate(-4deg);margin-bottom:14px;border:2px solid #000;box-shadow:3px 3px 0 #000}
+h1{font:400 clamp(2.2rem,9.5vw,6.6rem)/.95 'Bowlby One',Impact,sans-serif;text-transform:uppercase;letter-spacing:-1px}
+h1 .l1{color:var(--y);text-shadow:4px 4px 0 var(--p)}
+h1 .l2{color:#fff;-webkit-text-stroke:2px var(--c);color:transparent;display:block}
+h1 .l2:hover{color:var(--c)}
+.sub{margin:18px auto 0;max-width:640px;color:#bbb;font-size:.95rem}
+.sub b{color:var(--y)}
+
+/* tabs */
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:26px 12px 0;position:relative;z-index:5}
+nav button{background:var(--card);color:#fff;border:2px solid #333;padding:12px 18px;font-weight:700;font-size:.9rem;transition:.15s}
+nav button:hover{border-color:var(--y);transform:translateY(-3px) rotate(-1deg)}
+nav button.on{background:var(--y);color:#000;border-color:#000;box-shadow:5px 5px 0 var(--p)}
+main{max-width:980px;margin:22px auto 260px;padding:0 14px;position:relative;z-index:5}
+.panel{display:none;text-align:center;animation:pop .35s}
+.panel.on{display:block}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.panel h2{font:400 clamp(1.4rem,4vw,2.2rem) 'Bowlby One',Impact,sans-serif;color:var(--c);margin-bottom:6px}
+.panel p.tag{color:#999;margin-bottom:18px;font-size:.85rem}
+.go{background:var(--p);color:#fff;border:3px solid #000;padding:14px 24px;font:400 1.05rem 'Bowlby One',Impact,sans-serif;box-shadow:5px 5px 0 #000;margin:18px 6px 0;transition:.1s}
+.go:hover{transform:translate(-2px,-2px) rotate(-1deg);box-shadow:8px 8px 0 #000}
+.go:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #000}
+.lvl{margin-top:12px;color:var(--y);font-size:.85rem}
+
+/* flip board */
+.board{display:inline-block;background:#08080b;border:5px solid #2b2b38;border-radius:14px;padding:14px;box-shadow:0 0 0 2px #000,0 20px 50px #000a;--cw:clamp(13px,3.3vw,30px);min-height:calc(var(--cw)*1.4*4 + 20px);max-width:100%}
+.row{display:flex;gap:3px;margin-bottom:3px;justify-content:center}
+.cell{width:var(--cw);height:calc(var(--cw)*1.45);background:linear-gradient(#26262e 50%,#1a1a20 50%);color:var(--y);font:700 calc(var(--cw)*.95)/1 'Space Mono',monospace;display:grid;place-items:center;border-radius:4px;position:relative;overflow:hidden}
+.cell::after{content:'';position:absolute;left:0;right:0;top:50%;height:2px;background:#000}
+.cell span{display:block}
+.cell.f span{animation:fl .09s ease-out}
+@keyframes fl{from{transform:rotateX(85deg);opacity:.4}}
+
+/* tiny dept */
+.ruler{position:relative;max-width:640px;margin:10px auto 0;height:54px;background:#e9d27a;border:3px solid #000;border-radius:4px;background-image:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 16px);background-size:100% 40%;background-repeat:no-repeat;background-position:0 100%;overflow:hidden}
+.ruler .fill{position:absolute;left:0;top:0;height:60%;width:0;background:var(--p);transition:width 1.4s cubic-bezier(.2,1.6,.4,1)}
+.mag{position:absolute;top:-6px;left:0;font-size:2.6rem;transition:left 1.4s cubic-bezier(.2,1.6,.4,1);filter:drop-shadow(2px 2px 0 #0008)}
+.read{font:400 1.2rem 'Bowlby One',Impact;color:var(--y);margin:14px 0 6px;min-height:1.8em}
+
+/* memes */
+.memes{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin-top:20px}
+.meme{background:#000;border:3px solid #fff;padding:8px;position:relative;cursor:pointer;transition:.15s;animation:pop .4s}
+.meme:hover{transform:scale(1.04) rotate(var(--r))}
+.meme.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px) rotate(-3deg)}75%{transform:translateX(8px) rotate(3deg)}}
+.meme .pic{height:150px;display:grid;place-items:center;font-size:6.4rem;background:radial-gradient(#444,#111);overflow:hidden}
+.meme .pic img{width:100%;height:100%;object-fit:cover}
+.meme .pic i{font-style:normal;display:block;animation:wob 2s ease-in-out infinite}
+@keyframes wob{50%{transform:rotate(8deg) scale(1.12)}}
+.meme .cap{font:400 1rem/1.15 Impact,'Bowlby One',sans-serif;text-transform:uppercase;text-shadow:2px 2px 0 #000,-1px -1px 0 #000;position:absolute;left:10px;right:10px;text-align:center;-webkit-text-stroke:1px #000}
+.meme .top{top:12px}.meme .bot{bottom:12px}
+
+/* floating dark jokes */
+.float{position:fixed;left:0;z-index:20;max-width:330px;padding:12px 16px;background:#000d;border:2px solid var(--p);color:#fff;font-size:.92rem;line-height:1.45;pointer-events:none;border-radius:6px;box-shadow:0 0 18px #ff2e9355;animation:fr var(--dur) linear forwards}
+.float.rtl{animation-name:fl2;border-color:var(--c);box-shadow:0 0 18px #27f3ff55}
+.float::before{content:'☠ DARK JOKE';display:block;font-size:.65rem;color:var(--p);margin-bottom:4px;font-weight:700}
+.float.rtl::before{color:var(--c)}
+@keyframes fr{from{transform:translate(-110%,0)}to{transform:translate(100vw,var(--dy))}}
+@keyframes fl2{from{transform:translate(100vw,0)}to{transform:translate(-110%,var(--dy))}}
+
+/* sudden roast modal */
+.modal{position:fixed;inset:0;z-index:900;background:#000c;display:none;place-items:center;padding:16px}
+.modal.on{display:grid}
+.modal .box{background:var(--y);color:#000;max-width:560px;width:100%;padding:26px;border:5px solid #000;box-shadow:12px 12px 0 var(--p);text-align:center;animation:slam .4s}
+@keyframes slam{from{transform:scale(2.4) rotate(8deg);opacity:0}}
+.modal h2{font:400 1.6rem 'Bowlby One',Impact;animation:blink .6s steps(2) infinite}
+@keyframes blink{50%{color:var(--p)}}
+.modal p{margin:16px 0;font-weight:700;font-size:1.05rem;line-height:1.5;min-height:5em}
+.modal button{background:#000;color:#fff;border:0;padding:12px 18px;font-weight:700}
+
+/* girl */
+#girl{position:fixed;right:6px;bottom:0;z-index:30;width:clamp(130px,19vw,220px);cursor:pointer;user-select:none;animation:bob 3s ease-in-out infinite;filter:drop-shadow(0 0 16px #ff2e9366)}
+@keyframes bob{50%{transform:translateY(-8px)}}
+#girl:hover{filter:drop-shadow(0 0 22px #27f3ffaa)}
+#bubble{position:fixed;right:clamp(140px,20vw,235px);bottom:clamp(120px,22vw,250px);z-index:31;max-width:min(290px,60vw);background:#fff;color:#000;padding:12px 14px;border:3px solid #000;border-radius:14px 14px 2px 14px;font-weight:700;font-size:.85rem;line-height:1.4;display:none;box-shadow:4px 4px 0 var(--p)}
+#bubble.on{display:block;animation:pop .25s}
+.mouth{transition:.1s}
+#girl.talk .mouth{animation:yap .18s infinite alternate}
+@keyframes yap{to{transform:scaleY(2.6)}}
+.blink{animation:bl 4.5s infinite;transform-origin:center}
+@keyframes bl{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+.trail{position:fixed;z-index:50;pointer-events:none;font-size:1.3rem;animation:up .9s forwards}
+@keyframes up{to{transform:translateY(-50px) rotate(40deg);opacity:0}}
+footer{text-align:center;color:#555;font-size:.75rem;padding:0 12px 20px;position:relative;z-index:5}
+</style>
+</head>
+<body>
+
+<div id="loader"><div class="term">
+ <div id="lines"></div>
+ <div class="bar"><i id="prog"></i></div>
+ <button id="enter">ENTER (YOU WILL REGRET THIS)</button>
+</div></div>
+
+<div class="ticker"><span>⚠ WARNING: THIS WEBSITE WILL HURT YOUR FEELINGS ✦ NO REFUNDS ✦ 18+ AND UNCENSORED ✦ YOUR MOM ALREADY KNOWS YOU'RE HERE ✦ DARK HUMOR ZONE ✦ DOCTORS HATE THIS SITE ✦ EVEN THE ANIME GIRL JUDGES YOU ✦</span></div>
+
+<header>
+ <div class="sticker">18+ · UNCENSORED · NO REFUNDS</div>
+ <h1><span class="l1" id="h1a">AA GAYA CHUTIYA</span><span class="l2" id="h1b">TIMEPASS KARNE</span></h1>
+ <p class="sub">Welcome to the only website that insults you <b>for free</b>. Dark jokes are floating around. Read them. Slowly. Like your life choices.</p>
+</header>
+
+<nav>
+ <button class="on" data-tab="roast">🔥 ROAST CHAMBER</button>
+ <button data-tab="tiny">📏 TINY DEPARTMENT</button>
+ <button data-tab="memes">💩 MEME DUMP</button>
+</nav>
+
+<main>
+ <section class="panel on" id="roast">
+  <h2>ROAST CHAMBER</h2>
+  <p class="tag">Every click is a bad decision. Keep going.</p>
+  <div class="board" id="b1"></div><br>
+  <button class="go" id="roastBtn">ROAST ME</button>
+  <div class="lvl" id="lvl">ROAST LEVEL: MILD (you wish)</div>
+ </section>
+
+ <section class="panel" id="tiny">
+  <h2>TINY DEPARTMENT</h2>
+  <p class="tag">Official measuring services. Tweezers sold separately.</p>
+  <div class="ruler"><div class="fill" id="fill"></div><div class="mag" id="mag">🔍</div></div>
+  <div class="read" id="read">Press measure. Brace yourself.</div>
+  <div class="board" id="b2"></div><br>
+  <button class="go" id="measBtn">MEASURE ME</button>
+  <div class="lvl" id="mcount">Times measured: 0 · Result never improved</div>
+ </section>
+
+ <section class="panel" id="memes">
+  <h2>MEME DUMP</h2>
+  <p class="tag">Curated by a sleep-deprived monkey. Click a meme. It bites back.</p>
+  <button class="go" id="moreBtn">SERVE MORE GARBAGE</button>
+  <div class="memes" id="grid"></div>
+ </section>
+</main>
+
+<footer>Made with hate, love & zero self-respect. No refunds. Screenshot your roast and send it to someone who deserves it (you).</footer>
+
+<div id="bubble"></div>
+<svg id="girl" viewBox="0 0 300 420" xmlns="http://www.w3.org/2000/svg" aria-label="anime girl">
+ <!-- back twin tails -->
+ <path d="M72 150C16 200 22 330 56 372C86 338 92 250 100 196Z" fill="#ff8fc7"/>
+ <path d="M228 150C284 200 278 330 244 372C214 338 208 250 200 196Z" fill="#ff8fc7"/>
+ <path d="M55 215C48 270 52 320 58 350M240 215C247 270 243 320 237 350" stroke="#e86aa8" stroke-width="4" fill="none" stroke-linecap="round"/>
+ <!-- body -->
+ <path d="M78 345C78 282 222 282 222 345L240 420H60Z" fill="#fff"/>
+ <path d="M115 292L150 335L185 292C170 284 130 284 115 292Z" fill="#1d2a6b"/>
+ <path d="M150 320L128 308L132 336ZM150 320L172 308L168 336Z" fill="#ff2e5b"/>
+ <circle cx="150" cy="321" r="6" fill="#d11a44"/>
+ <rect x="132" y="236" width="36" height="58" rx="14" fill="#ffe3d3"/>
+ <!-- cat ears -->
+ <path d="M78 96L82 38L128 74Z" fill="#ff8fc7"/><path d="M222 96L218 38L172 74Z" fill="#ff8fc7"/>
+ <path d="M88 84L90 56L112 74Z" fill="#ffd0e8"/><path d="M212 84L210 56L188 74Z" fill="#ffd0e8"/>
+ <!-- head -->
+ <ellipse cx="150" cy="176" rx="78" ry="82" fill="#ffe9dc"/>
+ <!-- hair top -->
+ <path d="M68 168C54 74 112 38 150 38C190 38 248 74 232 168C220 124 196 100 150 100C104 100 80 124 68 168Z" fill="#ff8fc7"/>
+ <path d="M70 160C84 92 216 92 230 160L216 132L202 168L182 126L162 170L142 126L122 168L102 130Z" fill="#ff8fc7"/>
+ <path d="M96 118C120 104 150 104 150 104M200 118C185 106 165 104 165 104" stroke="#e86aa8" stroke-width="3" fill="none" stroke-linecap="round"/>
+ <path d="M150 40C140 12 168 6 164 28" stroke="#ff8fc7" stroke-width="6" fill="none" stroke-linecap="round"/>
+ <!-- eyes -->
+ <g class="blink">
+ <ellipse cx="114" cy="188" rx="21" ry="26" fill="#fff" stroke="#3a2250" stroke-width="3"/>
+ <ellipse cx="186" cy="188" rx="21" ry="26" fill="#fff" stroke="#3a2250" stroke-width="3"/>
+ <g id="eyeL"><circle cx="114" cy="190" r="16" fill="#7a4dff"/><circle cx="114" cy="190" r="8" fill="#1a0b33"/><circle cx="108" cy="182" r="5" fill="#fff"/></g>
+ <g id="eyeR"><circle cx="186" cy="190" r="16" fill="#7a4dff"/><circle cx="186" cy="190" r="8" fill="#1a0b33"/><circle cx="180" cy="182" r="5" fill="#fff"/></g>
+ </g>
+ <path d="M88 160Q112 150 134 160M166 160Q188 150 212 160" stroke="#3a2250" stroke-width="5" fill="none" stroke-linecap="round"/>
+ <ellipse cx="92" cy="222" rx="14" ry="8" fill="#ff7aa8" opacity=".55"/><ellipse cx="208" cy="222" rx="14" ry="8" fill="#ff7aa8" opacity=".55"/>
+ <path d="M150 206l-3 7h6z" fill="#e8a894"/>
+ <g style="transform-origin:150px 238px" class="mouth"><path d="M138 236Q150 248 162 236Q150 242 138 236Z" fill="#c2303f" stroke="#7a1a2a" stroke-width="3" stroke-linejoin="round"/></g>
+</svg>
+
+<div class="modal" id="modal"><div class="box"><h2>⚠ SUDDEN ROAST ⚠</h2><p id="mtext"></p><button id="mclose">OUCH. I DESERVE IT.</button></div></div>
+
+<script>
+const $=s=>document.querySelector(s), rnd=a=>a[Math.random()*a.length|0];
+const st={clicks:0,t0:Date.now(),roasts:0,meas:0};
+
+/* ---------------- CONTENT ---------------- */
+const DARK=[
+"I asked God for a sign. He sent my salary slip.",
+"Death is just the universe's way of saying 'unsubscribe'.",
+"My grandfather always said every problem has a solution. He's dead now, so that's one solved.",
+"My will has two lines: 'Delete my browser history.' and 'Take the rest. There is no rest.'",
+"The good news: nothing matters. The bad news: that includes you.",
+"I'm not saying my childhood was bad, but my imaginary friend asked to be removed from the group.",
+"Cemeteries have the best customers: no complaints, long stays, and nobody asks for a discount.",
+"Every 'battery low' notification is just a tiny rehearsal for dying.",
+"Heaven or hell? Honestly, whichever has Wi-Fi and a refund policy.",
+"Nobody attended the funeral of my career. Even the sponsors left the group chat.",
+"They said 'follow your dreams'. I did. They're asleep, and so am I, and the rent is still due.",
+"Life is short. Mine especially, because I eat like this.",
+"Mom said 'be home by 10'. My ghost still follows it. Respect.",
+"My family tree is more of a shrub, and half of it is dead branches.",
+"I told my therapist I feel invisible. She said 'next please'.",
+"Rich people have life insurance. I have life, a lot of panic, and zero insurance.",
+"If you die in the Matrix you die in real life. If you die in my college, you still have an attendance shortage.",
+"'Where do you see yourself in five years?' Still answering this question in interviews, probably.",
+"Nobody's coming to save you. Not even the delivery guy, he's already marked 'delivered'.",
+"I plan to live forever. So far, 0 deaths. Statistically weak sample size, but I'm optimistic.",
+"The only thing growing faster than my debt is my ability to ignore it.",
+"I put 'dark humor' on my CV. HR said 'we'll call you'. That was in 2019.",
+"My dog loves me unconditionally. He also licks his own butt, so his standards are questionable.",
+"Time heals all wounds. Anyway, my phone just reminded me what I said in 2016."
+];
+const ROASTS=[
+"You opened a website called 'AA GAYA CHUTIYA' and stayed. Self-awareness: 404 not found.",
+"Your search history needs a priest, a lawyer and a better WiFi router.",
+"Bhai tu itna boring hai ki tere shadow ne bhi part-time job dhundh liya.",
+"Your personality is a loading screen that never finishes.",
+"You have the confidence of a guy with 5 followers, all bots.",
+"Even your phone's Do Not Disturb is sad that nobody disturbs you.",
+"Tere jokes sunke WiFi bhi disconnect ho jata hai.",
+"You are the human version of 'Terms and Conditions'. Nobody reads you, everyone scrolls past.",
+"Your gym membership is just a monthly donation to a fitness center.",
+"Tera future itna bright hai ki tu dekh hi nahi sakta. Kyunki tu soya hua hai.",
+"Your IQ and your phone battery have one thing in common: both are low and you ignore both.",
+"Group photo mein tu wo banda hai jo aadha cut ho jata hai.",
+"You peaked at the school farewell. The speech was also bad.",
+"Netflix asks 'Are you still watching?' It's not a question. It's an intervention.",
+"Tu wo hai jo 'seen' karke reply nahi karta aur phir bhi lonely feel karta hai.",
+"Your mirror just put in a transfer request.",
+"You have main character energy, in a documentary about extras.",
+"Tere paas jugaad toh hai, bas logic, taste aur future missing hain.",
+"Your resume says 'hard worker'. Your screen time says 'hard scroller'.",
+"Your ex didn't leave you. She just updated her software.",
+"You're proof that evolution can also take a long break.",
+"Tu itna slow hai ki loading screen bhi tujhe dekhke fast lagta hai.",
+"You're like a software update: nobody asked for you and you take forever.",
+"Your best quality is your phone's 'Auto-correct'. It keeps fixing you."
+];
+const TINY=[
+"Your size is so small, Google Maps says 'No route found'.",
+"Doctor: 'Good news, it's not a tumour.' You: 'Then what is that?' Doctor: 'That's all of it.'",
+"Your ruler filed for unemployment.",
+"You call yourself a grower, not a shower. Bhai, it's been 12 years. The plant is dead.",
+"Your size is like your career: everyone's heard of it, nobody's seen results.",
+"You need tweezers, a magnifying glass and a lot of hope.",
+"Condom companies sent a formal apology: 'We tried.'",
+"Tera size dekhke measuring tape ne retirement le liya.",
+"Itna chhota hai ki GPS bhi bolta hai 'destination reached, par mila nahi'.",
+"'Size doesn't matter' campaign was started because of you. Thank you for your service.",
+"It's not small. It's 'minimalist'. Like your WiFi speed and your bank balance.",
+"You told her it's 'average'. The average was offended.",
+"Your WiFi password is longer than your... you know. Tera WiFi password bhi lamba hai bhai.",
+"Even your Instagram bio is longer. And that says 'Entrepreneur'.",
+"You flexed your size in the group chat. They replied 'is that a typo?'"
+];
+const EXCUSES=["(measured after a cold shower)","(with prayers and a push-up bra for the ruler)","(inflated by hope)","(including the hair)","(error: object not found)","(rounded up out of pity)","(under direct sunlight, in winter)","(and that's with ambition)"];
+const MEMES=[
+["🗿","ME AFTER READING YOUR SEARCH HISTORY","NOTHING PERSONNEL, KID"],
+["🐸","WHEN SHE SAYS 'WE NEED TO TALK'","BUT YOU ONLY TALK TO YOURSELF"],
+["🤡","YOU AT 3 AM","PLANNING A STARTUP IN A GROUP CHAT"],
+["🐒","BOSS: WORK HARD","ME: MONKE ALSO WORK. BUT SLEEPY."],
+["🐕","ME ON SATURDAY","REGRETS ON SUNDAY"],
+["🧌","YOUR GIRLFRIEND","(IMAGINARY, LIVES IN CANADA)"],
+["🦆","DUCK ASKS:","WHO ASKED?"],
+["🐔","BHAI PLACEMENT HOGI?","BAWK BAWK BAWK"],
+["🧍","ME AT THE PARTY","STANDING LIKE A DELETED NPC"],
+["🍞","THIS IS YOUR IQ","STILL BREAD. STILL BETTER."],
+["🪑","THIS CHAIR HAS MORE SUPPORT","THAN YOUR DREAMS"],
+["🦧","ME EXPLAINING MY 4 BACKLOGS","TO THE FAMILY WHATSAPP GROUP"],
+["🐀","MY SAVINGS ACCOUNT","SQUEAK SQUEAK. EMPTY."],
+["🥔","YOU ON A MONDAY","POTATO MODE: ACTIVATED"],
+["🦆","QUACK IF YOU STILL USE","THE SAME PASSWORD EVERYWHERE"],
+["🐌","YOUR CAREER","MOVING AT 0.03 KM/H"]
+];
+/* PASTE YOUR OWN GIF / IMAGE URLS HERE (tenor/giphy direct .gif links). They get mixed into the Meme Dump. */
+const GIFS=[
+ // ["https://media.tenor.com/XXXX/some.gif","CAPTION TOP","CAPTION BOTTOM"],
+];
+const GIRL=[
+"Hmph! I'm not roasting you because I like you. B-baka!",
+"Senpai noticed you. Then senpai blocked you.",
+"Your life is my favorite anime. Genre: tragedy, comedy, and bad animation.",
+"I've seen 1000 episodes of drama. None as sad as your browser history.",
+"Ugh, the main character is back. Main character of a failed side quest.",
+"Nyaa~ you have the charm of a loading buffer.",
+"Kyaa! Don't stare. Your rizz expired in 2019.",
+"Even the filler episodes have better plot than you.",
+"Click me again. I dare you. I have 400 more.",
+"If you were an anime, you'd be cancelled after episode 1."
+];
+const TITLES=["CRY BABY, COME BACK","YOUR MOM IS CALLING","You left? Typical.","NO ONE ELSE LIKES YOU, RETURN"];
+
+/* personal roasts from real browser info */
+function personal(){
+ const d=new Date(),h=d.getHours(),t=d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+ const mins=Math.max(1,Math.round((Date.now()-st.t0)/60000));
+ const list=[
+  `It's ${t} and you're here. Even your alarm clock has given up on you.`,
+  `${screen.width}x${screen.height} screen and still you can't see your own flaws.`,
+  `You've been here ${mins} min and ${st.clicks} clicks deep. Productive. Like a hamster is productive.`,
+  `Your browser language is ${navigator.language}. And yet you still can't communicate with women.`,
+  `${navigator.hardwareConcurrency||4} CPU cores and you still use them for this. Waste of silicon.`,
+  /Mobi|Android|iPhone/i.test(navigator.userAgent)?"You're on your phone. Of course. Laptop is just a Netflix stand for you.":"You're on a laptop. Which has done more real work than you."
+ ];
+ if(h<5)list.push("It's past midnight. Sleep, or at least pretend you have a life.");
+ if(h>=5&&h<12)list.push("Morning already and you're here. Your parents think you're studying.");
+ return rnd(list);
+}
+
+/* ---------------- FLIP BOARD ---------------- */
+const SET="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789?!.,'";
+function wrap(text,cols){
+ const lines=[];let cur="";
+ for(let w of text.toUpperCase().replace(/[^\x20-\x7E]/g,"").split(/\s+/)){
+  while(w.length>cols){ if(cur){lines.push(cur);cur="";} lines.push(w.slice(0,cols)); w=w.slice(cols); }
+  if((cur+" "+w).trim().length>cols){lines.push(cur);cur=w;}else cur=(cur+" "+w).trim();
+ }
+ if(cur)lines.push(cur);
+ return lines;
+}
+function flip(board,text,cols=20,minRows=4){
+ const token=board._tk=(board._tk||0)+1;
+ const lines=wrap(text,cols);
+ while(lines.length<minRows)lines.push("");
+ board.innerHTML="";
+ let idx=0;
+ for(const line of lines){
+  const row=document.createElement("div");row.className="row";
+  const padL=Math.floor((cols-line.length)/2);
+  const full=" ".repeat(padL)+line+" ".repeat(cols-line.length-padL);
+  for(const ch of full){
+   const c=document.createElement("div");c.className="cell";
+   const s=document.createElement("span");c.appendChild(s);row.appendChild(c);
+   if(ch!==" "){
+    const total=4+Math.random()*9|0;let n=0;
+    const tick=()=>{
+     if(board._tk!==token)return;
+     if(n<total){s.textContent=rnd(SET);c.classList.remove("f");void c.offsetWidth;c.classList.add("f");n++;setTimeout(tick,55);}
+     else{s.textContent=ch;c.classList.remove("f");void c.offsetWidth;c.classList.add("f");}
+    };
+    setTimeout(tick,idx*9);
+   }
+   idx++;
+  }
+  board.appendChild(row);
+ }
+}
+
+/* scramble text */
+function scramble(el,text,frames=34){
+ const ch="!<>-_/[]{}=+*^?#";let f=0;
+ clearInterval(el._iv);
+ el._iv=setInterval(()=>{
+  const k=Math.floor(text.length*f/frames);
+  el.textContent=[...text].map((c,i)=>c===" "||i<k?c:rnd(ch)).join("");
+  if(++f>frames){el.textContent=text;clearInterval(el._iv);}
+ },40);
+}
+
+/* ---------------- ANIME GIRL ---------------- */
+let bubTimer;
+function girlSay(text,ms=5200){
+ const b=$("#bubble"),g=$("#girl");
+ b.textContent=text;b.classList.add("on");g.classList.add("talk");
+ clearTimeout(bubTimer);
+ setTimeout(()=>g.classList.remove("talk"),Math.min(2200,text.length*45));
+ bubTimer=setTimeout(()=>b.classList.remove("on"),ms);
+}
+$("#girl").addEventListener("click",e=>{e.stopPropagation();girlSay(Math.random()<.5?rnd(GIRL):rnd(ROASTS));});
+document.addEventListener("mousemove",e=>{
+ const r=$("#girl").getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height*0.45;
+ const a=Math.atan2(e.clientY-cy,e.clientX-cx),d=Math.min(7,Math.hypot(e.clientX-cx,e.clientY-cy)/40);
+ const t=`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px)`;
+ $("#eyeL").style.transform=t;$("#eyeR").style.transform=t;
+});
+
+/* cursor trail */
+let lastTrail=0;
+document.addEventListener("mousemove",e=>{
+ const n=Date.now();if(n-lastTrail<90)return;lastTrail=n;
+ const s=document.createElement("span");s.className="trail";s.textContent=rnd(["🤡","💀","🗿","🐸","🔥"]);
+ s.style.left=e.clientX+"px";s.style.top=e.clientY+"px";document.body.appendChild(s);setTimeout(()=>s.remove(),900);
+});
+
+/* click counter roasts */
+document.addEventListener("click",()=>{
+ st.clicks++;
+ if(st.clicks===15)girlSay("15 clicks and zero achievements. Impressive, in a sad way.");
+ if(st.clicks===40)girlSay("40 clicks. Touch grass. Or at least touch someone.");
+});
+
+/* tab title guilt trip */
+const baseTitle=document.title;
+document.addEventListener("visibilitychange",()=>{document.title=document.hidden?rnd(TITLES):baseTitle;});
+
+/* ---------------- TABS ---------------- */
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("nav button,.panel").forEach(x=>x.classList.remove("on"));
+ b.classList.add("on");$("#"+b.dataset.tab).classList.add("on");
+ if(b.dataset.tab==="roast")flip($("#b1"),"YOU CAME BACK. NO ONE ELSE WANTS YOU.");
+ if(b.dataset.tab==="tiny")flip($("#b2"),"PREPARE YOUR EGO FOR A SMALL EMERGENCY.");
+ if(b.dataset.tab==="memes"&&!$("#grid").children.length)addMemes(6);
+ girlSay(rnd(GIRL));
+});
+
+/* roast chamber */
+const LV=["MILD (you wish)","SPICY","BRUTAL","ILLEGAL IN 14 COUNTRIES","CALL A PRIEST","DEAD. STOP. HE'S DEAD."];
+$("#roastBtn").onclick=()=>{
+ st.roasts++;
+ const txt=st.roasts%4===0?personal():rnd(ROASTS);
+ flip($("#b1"),txt);
+ $("#lvl").textContent="ROAST LEVEL: "+LV[Math.min(LV.length-1,Math.floor(st.roasts/3))]+" · roasts taken: "+st.roasts;
+};
+
+/* tiny department */
+$("#measBtn").onclick=()=>{
+ st.meas++;
+ const w=2+Math.random()*7, inch=(w/2.6).toFixed(1);
+ $("#fill").style.width="0";$("#mag").style.left="0";
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  $("#fill").style.width=w+"%";$("#mag").style.left=`calc(${w}% - 6px)`;
+ }));
+ $("#read").textContent="MEASURING...";
+ setTimeout(()=>{
+  $("#read").textContent=`${inch} INCHES ${rnd(EXCUSES)}`;
+  flip($("#b2"),rnd(TINY));
+ },1300);
+ $("#mcount").textContent=`Times measured: ${st.meas} · Result never improved`;
+};
+
+/* memes */
+function addMemes(n){
+ const g=$("#grid");
+ for(let i=0;i<n;i++){
+  const gif=GIFS.length&&Math.random()<.45;
+  const m=gif?rnd(GIFS):rnd(MEMES);
+  const d=document.createElement("div");d.className="meme";
+  const rot=(Math.random()*8-4).toFixed(1);d.style.setProperty("--r",rot+"deg");d.style.transform=`rotate(${rot}deg)`;
+  const fry=Math.random()<.5?`filter:contrast(1.7) saturate(2.4) hue-rotate(${Math.random()*360|0}deg)`:"";
+  d.innerHTML=`<div class="pic" style="${fry}">${gif?`<img src="${m[0]}" alt="">`:`<i>${m[0]}</i>`}</div><div class="cap top">${gif?m[1]:m[1]}</div><div class="cap bot">${gif?m[2]:m[2]}</div>`;
+  d.onclick=e=>{e.stopPropagation();d.classList.remove("shake");void d.offsetWidth;d.classList.add("shake");girlSay(rnd(ROASTS));};
+  g.prepend(d);
+ }
+}
+$("#moreBtn").onclick=()=>addMemes(4);
+
+/* ---------------- FLOATING DARK JOKES ---------------- */
+function floater(){
+ if(document.hidden||document.querySelectorAll(".float").length>=4)return;
+ const d=document.createElement("div"),rtl=Math.random()<.5,text=rnd(DARK);
+ d.className="float"+(rtl?" rtl":"");d.textContent=text;
+ d.style.top=(12+Math.random()*62)+"vh";
+ d.style.setProperty("--dy",(Math.random()*160-80)+"px");
+ d.style.setProperty("--dur",(34+Math.random()*10+text.length/12)+"s");
+ d.addEventListener("animationend",()=>d.remove());
+ document.body.appendChild(d);
+}
+
+/* ---------------- SUDDEN ROAST ---------------- */
+function suddenRoast(){
+ if(!$("#modal").classList.contains("on")){
+  $("#modal").classList.add("on");
+  const txt=Math.random()<.35?personal():rnd(ROASTS);
+  scramble($("#mtext"),txt,26);
+ }
+}
+$("#mclose").onclick=()=>{$("#modal").classList.remove("on");girlSay("Good. Accept it. Growth starts with pain.");schedule();};
+let rTimer;function schedule(){clearTimeout(rTimer);rTimer=setTimeout(suddenRoast,13000+Math.random()*12000);}
+
+/* ---------------- LOADER / START ---------------- */
+const STEPS=[
+ "> Scanning your device... found: a screen. Barely.",
+ "> Checking self-respect... NOT FOUND",
+ "> Loading your IQ... 3% (battery saver mode)",
+ "> Downloading your search history... FBI says hi",
+ "> Installing roasts... done. Sorry in advance."
+];
+(function boot(){
+ const L=$("#lines"),P=$("#prog");let i=0;
+ const next=()=>{
+  if(i<STEPS.length){const p=document.createElement("div");p.textContent=STEPS[i];L.appendChild(p);i++;P.style.width=(i/STEPS.length*100)+"%";setTimeout(next,650);}
+  else $("#enter").style.display="inline-block";
+ };
+ next();
+})();
+$("#enter").onclick=()=>{
+ $("#loader").style.display="none";
+ scramble($("#h1a"),"AA GAYA CHUTIYA");scramble($("#h1b"),"TIMEPASS KARNE");
+ $("#h1a").onmouseenter=()=>scramble($("#h1a"),"AA GAYA CHUTIYA",18);
+ $("#h1b").onmouseenter=()=>scramble($("#h1b"),"TIMEPASS KARNE",18);
+ flip($("#b1"),"WELCOME, LEGEND. PRESS ROAST ME. YOU KNOW YOU WANT TO.");
+ setTimeout(()=>girlSay("Ara ara~ another lost soul. Welcome! I'm Sakura. I'll be judging you."),700);
+ setTimeout(floater,1800);setInterval(floater,7500);
+ schedule();
+};
+</script>
+</body>
+</html>
